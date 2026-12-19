@@ -1,0 +1,43 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Env & Secrets
+.env
+.env.local
+.env.*.local
+*.pfx
+*.pem
+appsettings.Local.json
+appsettings.*.Local.json
+secrets/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+coverage/
+publish/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local mock storage & temp uploads
+.local-data/
+mock-gdrive/
+mock-thumbnails/
+logs/

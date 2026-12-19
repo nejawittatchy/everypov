@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/EveryPOV.Domain/EveryPOV.Domain.csproj" />
+    <Project Path="api/EveryPOV.Application/EveryPOV.Application.csproj" />
+    <Project Path="api/EveryPOV.Infrastructure/EveryPOV.Infrastructure.csproj" />
+    <Project Path="api/EveryPOV.Api/EveryPOV.Api.csproj" />
+  </Folder>
+  <Folder Name="/worker/">
+    <Project Path="worker/EveryPOV.Worker/EveryPOV.Worker.csproj" />
+  </Folder>
+</Solution>

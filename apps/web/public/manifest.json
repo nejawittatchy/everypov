@@ -1,0 +1,9 @@
+{
+  "name": "EveryPOV",
+  "short_name": "EveryPOV",
+  "description": "Every moment has more than one perspective. Collaborative event photo collection saved to your Google Drive.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#1c1917"
+}
