@@ -1,4 +1,5 @@
 using System.Threading.RateLimiting;
+using EveryPOV.Api.Endpoints;
 using EveryPOV.Application.Abstractions;
 using EveryPOV.Application.Common;
 using EveryPOV.Application.Options;
@@ -108,6 +109,11 @@ builder.Services.AddRateLimiter(options =>
     });
 });
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+});
+
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
 
@@ -177,6 +183,14 @@ apiV1.MapGet("/auth/csrf-token", (HttpContext httpContext, IAntiforgery antiforg
     var tokens = antiforgery.GetAndStoreTokens(httpContext);
     return Results.Ok(ApiResponse<object>.Ok(new { token = tokens.RequestToken }));
 });
+
+apiV1.MapAuthEndpoints();
+apiV1.MapGoogleDriveEndpoints();
+apiV1.MapEventEndpoints();
+
+apiV1.MapAuthEndpoints();
+apiV1.MapGoogleDriveEndpoints();
+apiV1.MapEventEndpoints();
 
 if (app.Environment.IsDevelopment())
 {
