@@ -190,6 +190,8 @@ apiV1.MapEventEndpoints();
 apiV1.MapParticipantEndpoints();
 apiV1.MapInvitationAndQrEndpoints();
 apiV1.MapPhotoEndpoints();
+apiV1.MapGalleryEndpoints();
+apiV1.MapModerationAndAdminEndpoints();
 
 if (app.Environment.IsDevelopment())
 {

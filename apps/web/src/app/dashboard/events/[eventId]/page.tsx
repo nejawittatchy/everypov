@@ -13,6 +13,7 @@ import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { EventInvitationsPanel } from "@/components/events/EventInvitationsPanel";
 import { EventParticipantsPanel } from "@/components/events/EventParticipantsPanel";
 import { EventQrShareCard } from "@/components/events/EventQrShareCard";
+import { EventReportsPanel } from "@/components/events/EventReportsPanel";
 import { EventStatusBadge } from "@/components/events/EventStatusBadge";
 import { EventUploadsStatusPanel } from "@/components/events/EventUploadsStatusPanel";
 import { authService } from "@/services/auth";
@@ -444,6 +445,7 @@ export default function EventDetailPage() {
 
         <div className="mt-6 space-y-6">
           <EventUploadsStatusPanel eventId={event.id} />
+          <EventReportsPanel eventId={event.id} />
           <EventInvitationsPanel eventId={event.id} visibility={event.visibility} />
           <EventParticipantsPanel eventId={event.id} />
         </div>

@@ -269,3 +269,66 @@ export interface PhotoStatusDto {
   uploadedAt: string | null;
   processedAt: string | null;
 }
+
+export interface GalleryPhotoDto {
+  id: string;
+  thumbnailUrl: string;
+  originalFileName: string;
+  width: number | null;
+  height: number | null;
+  contributorName: string | null;
+  canDownload: boolean;
+  canDelete: boolean;
+  uploadedAt: string;
+}
+
+export type ReportStatus = "Open" | "UnderReview" | "Resolved" | "Dismissed";
+
+export interface ReportSummaryDto {
+  id: string;
+  eventId: string;
+  eventName: string;
+  photoId: string | null;
+  photoFileName: string | null;
+  reason: string;
+  description: string | null;
+  status: ReportStatus;
+  resolutionNote: string | null;
+  createdAt: string;
+  resolvedAt: string | null;
+}
+
+export interface AdminDashboardDto {
+  totalUsers: number;
+  suspendedUsers: number;
+  totalEvents: number;
+  activeEvents: number;
+  closedEvents: number;
+  totalPhotos: number;
+  readyPhotos: number;
+  failedOrDeadLetterJobs: number;
+  openReports: number;
+  totalStorageBytes: number;
+}
+
+export interface AdminUserSummaryDto {
+  id: string;
+  email: string;
+  displayName: string;
+  isEmailVerified: boolean;
+  accountStatus: AccountStatus;
+  eventCount: number;
+  createdAt: string;
+}
+
+export interface AdminEventSummaryDto {
+  id: string;
+  name: string;
+  accessCode: string;
+  status: EventStatus;
+  visibility: EventVisibility;
+  driveConnected: boolean;
+  photoCount: number;
+  storageBytes: number;
+  createdAt: string;
+}
