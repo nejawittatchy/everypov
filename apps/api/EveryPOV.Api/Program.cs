@@ -187,10 +187,9 @@ apiV1.MapGet("/auth/csrf-token", (HttpContext httpContext, IAntiforgery antiforg
 apiV1.MapAuthEndpoints();
 apiV1.MapGoogleDriveEndpoints();
 apiV1.MapEventEndpoints();
-
-apiV1.MapAuthEndpoints();
-apiV1.MapGoogleDriveEndpoints();
-apiV1.MapEventEndpoints();
+apiV1.MapParticipantEndpoints();
+apiV1.MapInvitationAndQrEndpoints();
+apiV1.MapPhotoEndpoints();
 
 if (app.Environment.IsDevelopment())
 {

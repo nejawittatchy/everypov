@@ -5,15 +5,16 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
-  Check,
-  Copy,
-  ExternalLink,
   HardDrive,
   Trash2
 } from "lucide-react";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { EventInvitationsPanel } from "@/components/events/EventInvitationsPanel";
+import { EventParticipantsPanel } from "@/components/events/EventParticipantsPanel";
+import { EventQrShareCard } from "@/components/events/EventQrShareCard";
 import { EventStatusBadge } from "@/components/events/EventStatusBadge";
+import { EventUploadsStatusPanel } from "@/components/events/EventUploadsStatusPanel";
 import { authService } from "@/services/auth";
 import { eventsService } from "@/services/events";
 import { ApiClientError } from "@/services/api/client";
@@ -35,7 +36,6 @@ export default function EventDetailPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [actionBusy, setActionBusy] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -159,13 +159,6 @@ export default function EventDetailPage() {
     }
   }
 
-  async function handleCopyLink() {
-    if (!event) return;
-    await navigator.clipboard.writeText(event.shareUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
   if (loading || !user) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-16 text-sm text-[var(--ink-muted)] sm:px-6">
@@ -261,39 +254,13 @@ export default function EventDetailPage() {
           </div>
         )}
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
-            <h2 className="text-sm font-semibold">Share link</h2>
-            <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              QR code download (PNG/SVG) and invitations arrive in Milestone 3 (`EP-009`, `EP-010`).
-            </p>
-            <div className="mt-3 flex items-center gap-2">
-              <input
-                type="text"
-                readOnly
-                value={event.shareUrl}
-                aria-label="Event share link"
-                className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono text-xs text-[var(--ink)]"
-              />
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-xs font-medium hover:bg-[var(--surface-muted)]"
-              >
-                {copied ? <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-                {copied ? "Copied" : "Copy"}
-              </button>
-            </div>
-            <Link
-              href={`/e/${event.accessCode}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
-            >
-              Open guest page
-              <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </Link>
-          </section>
+        <div className="mt-6 space-y-4">
+          <EventQrShareCard
+            eventId={event.id}
+            eventName={event.name}
+            accessCode={event.accessCode}
+            shareUrl={event.shareUrl}
+          />
 
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
             <div className="flex items-start gap-3">
@@ -474,6 +441,12 @@ export default function EventDetailPage() {
             </button>
           </div>
         </form>
+
+        <div className="mt-6 space-y-6">
+          <EventUploadsStatusPanel eventId={event.id} />
+          <EventInvitationsPanel eventId={event.id} visibility={event.visibility} />
+          <EventParticipantsPanel eventId={event.id} />
+        </div>
       </main>
 
       <ConfirmDialog

@@ -174,3 +174,98 @@ export interface UpdateEventRequest {
   newPassword?: string | null;
   permissions: EventPermissionsDto;
 }
+
+export type ParticipantRole = "Organiser" | "Guest";
+export type ParticipantStatus = "Active" | "Removed" | "Blocked";
+export type InvitationStatus = "Active" | "Expired" | "Revoked" | "Exhausted";
+
+export interface JoinEventRequest {
+  displayName?: string | null;
+  password?: string | null;
+  invitationToken?: string | null;
+  consentAccepted: boolean;
+}
+
+export interface GuestSessionDto {
+  eventId: string;
+  accessCode: string;
+  participantId: string;
+  displayName: string | null;
+  role: ParticipantRole;
+  expiresAt: string;
+  permissions: EventPermissionsDto;
+  acceptsContributionsNow: boolean;
+}
+
+export interface ParticipantSummaryDto {
+  id: string;
+  displayName: string | null;
+  role: ParticipantRole;
+  status: ParticipantStatus;
+  photoCount: number;
+  joinedAt: string;
+}
+
+export interface CreatedInvitationDto {
+  id: string;
+  inviteUrl: string;
+  token: string;
+  expiresAt: string | null;
+  maxUses: number | null;
+  status: InvitationStatus;
+  createdAt: string;
+}
+
+export interface InvitationSummaryDto {
+  id: string;
+  expiresAt: string | null;
+  maxUses: number | null;
+  usageCount: number;
+  status: InvitationStatus;
+  createdAt: string;
+}
+
+export interface ValidateInvitationResultDto {
+  valid: boolean;
+  reason: string | null;
+  eventAccessCode: string | null;
+  eventName: string | null;
+}
+
+export type PhotoStatus =
+  | "Pending"
+  | "Uploading"
+  | "Uploaded"
+  | "Processing"
+  | "Ready"
+  | "Failed"
+  | "Rejected"
+  | "Quarantined"
+  | "Deleted";
+
+export interface UploadSessionResponse {
+  photoId: string;
+  status: PhotoStatus;
+  alreadyUploaded: boolean;
+  uploadUrl: string | null;
+  uploadMethod: string | null;
+  requiredHeaders: Record<string, string> | null;
+  expiresAt: string | null;
+}
+
+export interface PhotoStatusDto {
+  id: string;
+  eventId: string;
+  participantId: string;
+  originalFileName: string;
+  contentType: string;
+  fileSizeBytes: number;
+  width: number | null;
+  height: number | null;
+  status: PhotoStatus;
+  statusReason: string | null;
+  contributorName: string | null;
+  createdAt: string;
+  uploadedAt: string | null;
+  processedAt: string | null;
+}
